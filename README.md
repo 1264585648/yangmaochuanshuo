@@ -44,6 +44,8 @@ npm run dev             # 终端 2：Vite 热更新，/api 代理到 8787
 - 测试会自动构建前端，在 `.wrangler/e2e-state` 新建一份独立的本地 D1 并写入示例数据，再用 HTTPS 启动 Worker（端口默认 8790，可用 `E2E_PORT` 修改）。用 HTTPS 是因为 WebKit 在普通 http 下不会回传带 Secure 标记的 Cookie。
 - 每个用例都会检查浏览器控制台：出现脚本错误或 CSP 拦截即判为失败。因此关闭了失败截图（Playwright 截图前会向页面注入样式，会被 CSP 拦下），失败时查看 `test-results/` 中的追踪文件。
 - CI 中作为独立任务运行，失败时上传报告。
+- 视觉回归（`e2e/visual.spec.js`）：大厅、概率、空图鉴、目录、无结果搜索、单卡页、404、管理后台登录共 8 个画面，分别在 1440×900 桌面、820×1180 平板与 Pixel 7 手机尺寸下截图比对，随日期变化的核验与有效期日期会被遮住。基准图只在 Linux 上生成（不同系统的字体渲染不同），存放在 `e2e/visual.spec.js-snapshots/`；本机运行时这些用例会跳过，设置 `VISUAL_ANY_OS=1` 可在本机生成预览（不入库）。
+- 界面有意改动后，在 GitHub Actions 手动运行「Update visual baselines」工作流，下载产物、逐张检查后提交到上述目录。
 
 ### 部署与数据库
 
